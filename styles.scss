@@ -1,0 +1,86 @@
+
+$red: #dc3545;
+$dark: #0b0b0b;
+$light: #f5f5f5;
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: $light;
+}
+
+.hero {
+  height: 100vh;
+  background: linear-gradient(135deg, $dark, $red);
+  color: white;
+  @include flex-center;
+
+  h1 {
+    margin-top: 20px;
+  }
+}
+
+.jugador {
+  background: #111;
+  color: white;
+  text-align: center;
+  transition: transform .3s;
+
+  &:hover {
+    transform: translateY(-8px);
+  }
+}
+
+.sponsor {
+  width: 180px;
+  filter: grayscale(1);
+  transition: .3s;
+
+  &:hover {
+    filter: none;
+    transform: scale(1.05);
+  }
+}
+
+.anim-fade {
+  animation: fade 1s ease;
+}
+
+.anim-slide {
+  animation: slide 1s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide {
+  from { transform: translateY(40px); }
+  to { transform: translateY(0); }
+}
+
+.glow {
+  text-shadow: 0 0 15px rgba(220,53,69,.8);
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+}
+.banner-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  background: rgba(0,0,0,.4);
+}
